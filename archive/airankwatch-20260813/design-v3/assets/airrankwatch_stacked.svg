@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" aria-labelledby="title desc">
+  <title id="title">AirRankWatch stacked logo</title>
+  <desc id="desc">Stacked AirRankWatch logo with icon above wordmark.</desc>
+  <g transform="translate(98 10)">
+    <svg width="64" height="64" viewBox="0 0 64 64">
+      <g fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 34C14 22 23 16 32 16s18 6 24 18c-6 12-15 18-24 18S14 46 8 34Z"/>
+        <path d="M43 11c5 2 9 6 11 11"/>
+        <path d="M46 22c2 1 4 3 5 5"/>
+      </g>
+      <circle cx="32" cy="34" r="7" fill="#0F766E"/>
+    </svg>
+  </g>
+  <text x="130" y="118"
+        text-anchor="middle"
+        fill="#0F766E"
+        font-family="Space Grotesk, Arial, sans-serif"
+        font-size="32"
+        font-weight="700"
+        letter-spacing="-0.8">
+    AirRankWatch
+  </text>
+</svg>

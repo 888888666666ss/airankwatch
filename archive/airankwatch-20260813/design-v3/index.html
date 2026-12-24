@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirRankWatch | AI Search Visibility Audit for Small Businesses</title>
+  <meta name="description" content="AirRankWatch is an AI search visibility audit for small businesses and SEO agencies. Check up to 60 sampled AI answers across ChatGPT, Gemini, and Perplexity to find brand mentions, competitor mentions, and citation gaps.">
+  <meta name="keywords" content="AirRankWatch, AI search visibility, AI search visibility audit, AI visibility audit, ChatGPT visibility, Gemini visibility, Perplexity visibility, brand mentions, competitor mentions, citation gaps">
+  <link rel="icon" type="image/svg+xml" href="assets/airrankwatch_logo_icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f9fb;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #526070;
+      --line: #d8dee8;
+      --blue: #104ed8;
+      --teal: #0f766e;
+      --amber: #d97706;
+      --soft-blue: #eef3ff;
+      --soft-teal: #ecfdf5;
+      --soft-amber: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { min-width: 1180px; }
+    .wrap { width: 1120px; margin: 0 auto; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 249, 251, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: block;
+      border-radius: 6px;
+    }
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: white;
+      font-weight: 700;
+      box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.16);
+    }
+    .button.secondary {
+      background: var(--teal);
+      border-color: var(--teal);
+      box-shadow: 4px 4px 0 rgba(15, 118, 110, 0.18);
+    }
+    .hero {
+      padding: 86px 0 84px;
+      background:
+        linear-gradient(90deg, rgba(16, 78, 216, 0.06), transparent 46%),
+        radial-gradient(circle at 90% 10%, rgba(15, 118, 110, 0.10), transparent 30%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.9fr;
+      gap: 76px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 999px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -0.035em;
+      margin: 0;
+    }
+    h1 {
+      max-width: 680px;
+      margin-top: 22px;
+      font-size: 72px;
+      line-height: 0.95;
+    }
+    .subhead {
+      max-width: 670px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 20px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .hero-tags {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 6px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .report {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 12px 14px 0 rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+    .report-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .report-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+    }
+    .pill {
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--soft-teal);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 18px 20px 4px;
+    }
+    .score {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 14px;
+      background: #fbfcfe;
+    }
+    .score span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .score strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 28px;
+      line-height: 1;
+      font-family: "Space Grotesk", sans-serif;
+    }
+    .prompt-list { padding: 18px 20px 22px; }
+    .prompt-row {
+      display: grid;
+      grid-template-columns: 1fr 96px;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .status {
+      justify-self: end;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .yes { background: var(--soft-teal); color: var(--teal); }
+    .miss { background: var(--soft-amber); color: var(--amber); }
+    .gap { background: #fee2e2; color: #b91c1c; }
+    section { padding: 76px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.72fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+    h2 { font-size: 42px; line-height: 1.06; }
+    .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 23px; line-height: 1.15; margin-bottom: 10px; }
+    .card p { color: var(--muted); margin: 0; }
+    .number {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: white;
+      font-weight: 800;
+    }
+    .features {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .feature {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 16px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+    .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: var(--soft-blue);
+      color: var(--blue);
+      font-weight: 800;
+    }
+    .feature h3 { font-size: 22px; margin-bottom: 6px; }
+    .feature p { margin: 0; color: var(--muted); }
+    .pricing-card {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 30px;
+      align-items: center;
+      padding: 34px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      box-shadow: 8px 8px 0 rgba(15, 23, 42, 0.16);
+    }
+    .price {
+      font-size: 58px;
+      line-height: 1;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { margin: 12px 0; color: var(--muted); }
+    li::before { content: "OK"; color: var(--teal); font-weight: 800; margin-right: 10px; }
+    .faq { background: #f1f5f9; }
+    details {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-family: "Space Grotesk", sans-serif;
+    }
+    details p { color: var(--muted); margin-bottom: 0; }
+    footer {
+      padding: 34px 0;
+      background: var(--ink);
+      color: white;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: flex-start;
+    }
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="logo" href="#top"><img class="mark" src="assets/airrankwatch_logo_icon.svg" alt="AirRankWatch logo icon"><span>AirRankWatch</span></a>
+        <nav class="links" aria-label="Main navigation">
+          <a href="#problem">Problem</a>
+          <a href="#how">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="button" href="#pricing">Get Your $60 Audit</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="eyebrow">AI Search Visibility Audit</span>
+            <h1>Check Your AI Search Visibility</h1>
+            <p class="subhead">Your Google rankings may look fine, but your brand can still be missing from ChatGPT, Gemini, and Perplexity answers. AirRankWatch checks up to 60 sampled AI answers and reports brand mentions, competitor mentions, and citation gaps within 24-48 hours.</p>
+            <div class="hero-actions">
+              <a class="button secondary" href="#pricing">Get Your $60 AI Search Visibility Audit</a>
+              <span class="note">No signup required. Pay once with PayPal.</span>
+            </div>
+            <div class="hero-tags" aria-label="Audit outputs">
+              <span class="tag">Brand mentions</span>
+              <span class="tag">Competitor mentions</span>
+              <span class="tag">Citation gaps</span>
+              <span class="tag">ChatGPT, Gemini, Perplexity</span>
+            </div>
+          </div>
+
+          <aside class="report" aria-label="AI search visibility report preview">
+            <div class="report-top">
+              <div class="report-title">AI Search Visibility Snapshot</div>
+              <div class="pill">24-48h report</div>
+            </div>
+            <div class="score-grid">
+              <div class="score"><span>Brand mentions</span><strong>18/60</strong></div>
+              <div class="score"><span>Competitors</span><strong>34/60</strong></div>
+              <div class="score"><span>Citation gaps</span><strong>12</strong></div>
+            </div>
+            <div class="prompt-list">
+              <div class="prompt-row"><span>"Best SEO tools for small businesses"</span><span class="status yes">Mentioned</span></div>
+              <div class="prompt-row"><span>"Compare agency reporting tools"</span><span class="status miss">Missing</span></div>
+              <div class="prompt-row"><span>"How to improve AI search visibility"</span><span class="status yes">Cited</span></div>
+              <div class="prompt-row"><span>"Which brands are recommended by AI answers?"</span><span class="status gap">Gap</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="problem">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Google rankings do not show AI search visibility</h2>
+            <p>People now ask AI tools for recommendations before they click search results. AirRankWatch helps you see whether your brand is part of those answers.</p>
+          </div>
+          <div class="cards-3">
+            <article class="card">
+              <h3>Search Console Gaps</h3>
+              <p>Traditional SEO tools show clicks and rankings, but not AI search visibility, brand mentions, competitor mentions, or citation gaps.</p>
+            </article>
+            <article class="card">
+              <h3>Missing from AI Answers</h3>
+              <p>Your competitors may appear in ChatGPT, Gemini, or Perplexity while your own brand stays invisible.</p>
+            </article>
+            <article class="card">
+              <h3>Hard to Report</h3>
+              <p>Small SEO teams need a simple AI visibility audit they can send to clients without building a full platform first.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>How It Works</h2>
+            <p>Three steps from purchase to a manually reviewed AI search visibility report.</p>
+          </div>
+          <div class="cards-3">
+            <article class="card">
+              <div class="number">1</div>
+              <h3>Submit Your Details</h3>
+              <p>You send your brand, domain, competitors, target market, and seed keywords.</p>
+            </article>
+            <article class="card">
+              <div class="number">2</div>
+              <h3>Check AI Answers</h3>
+              <p>You get up to 60 sampled prompts checked across ChatGPT, Gemini, and Perplexity.</p>
+            </article>
+            <article class="card">
+              <div class="number">3</div>
+              <h3>Receive Your Report</h3>
+              <p>You receive a PDF with brand mentions, competitor mentions, citation gaps, and next actions.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>What Your Audit Includes</h2>
+            <p>The core functions match the main keyword: AI search visibility is measured by whether AI answers mention, cite, or skip your brand.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature">
+              <div class="icon">01</div>
+              <div><h3>Brand Mention Check</h3><p>See how often your brand appears in sampled AI answers, so you know whether AI search visibility is present or missing.</p></div>
+            </article>
+            <article class="feature">
+              <div class="icon">02</div>
+              <div><h3>Competitor Mention Review</h3><p>Compare up to three competitors, so you can see who AI answers recommend instead of you.</p></div>
+            </article>
+            <article class="feature">
+              <div class="icon">03</div>
+              <div><h3>Citation Gap Analysis</h3><p>Find the pages, sources, and topics AI tools cite, so you know what content gaps to fix first.</p></div>
+            </article>
+            <article class="feature">
+              <div class="icon">04</div>
+              <div><h3>Manual Report Review</h3><p>Get a human-reviewed audit, so unclear AI mentions are not counted blindly as wins.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="wrap">
+          <div class="pricing-card">
+            <div>
+              <span class="eyebrow">Beta Pilot Audit</span>
+              <h2>One clear AI search visibility baseline</h2>
+              <div class="price">$60</div>
+              <p class="note">$60 per report. About $1 per sampled AI answer.</p>
+            </div>
+            <div>
+              <ul>
+                <li>60 sampled AI answers checked</li>
+                <li>ChatGPT, Gemini, and Perplexity coverage</li>
+                <li>Brand mentions and competitor mentions</li>
+                <li>Citation gaps and suggested next actions</li>
+                <li>PDF report delivered by email in 24-48 hours</li>
+              </ul>
+              <a class="button secondary" href="mailto:privacy@airankwatch.com?subject=AirRankWatch%20AI%20Search%20Visibility%20Audit">Start Your $60 Audit</a>
+              <p class="note">No signup required. Pay once with PayPal. No subscription.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Questions Before You Start</h2>
+            <p>Short answers for the main buying concerns.</p>
+          </div>
+          <details>
+            <summary>Is AirRankWatch an AI search visibility tool?</summary>
+            <p>Yes. AirRankWatch is an AI search visibility audit, not a fixed rank tracker. It checks sampled AI answers and reports brand mentions, competitor mentions, and citation gaps.</p>
+          </details>
+          <details>
+            <summary>Will this guarantee that AI tools recommend my brand?</summary>
+            <p>No. The audit shows your current AI search visibility and gaps. It does not guarantee rankings, citations, traffic, or future placement in AI answers.</p>
+          </details>
+          <details>
+            <summary>Do I need to create an account?</summary>
+            <p>No. You can buy the one-time audit, submit your details, and receive the report by email. No dashboard or subscription is required in this beta version.</p>
+          </details>
+          <details>
+            <summary>Why does the report take 24-48 hours?</summary>
+            <p>The report includes manual review. That helps avoid counting unclear, negative, or passing AI mentions as real AI search visibility wins.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <div>
+          <div class="logo"><img class="mark" src="assets/airrankwatch_logo_icon.svg" alt="AirRankWatch logo icon"><span>AirRankWatch</span></div>
+          <p class="note">AI search visibility audits for small businesses and SEO agencies.</p>
+          <p class="note">© 2026 AirRankWatch. Operated by Lina.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Refund Policy</a>
+          <a href="mailto:privacy@airankwatch.com">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

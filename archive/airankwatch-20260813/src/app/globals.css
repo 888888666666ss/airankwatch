@@ -1,0 +1,11 @@
+/* src/app/globals.css */
+@import "tailwindcss";
+
+@source "../../design-v3";
+
+@theme {
+  /* 从设计稿 tailwind.config 提取所有 CSS 变量 */
+  --color-primary: #71ffe8;
+  --color-primary-container: #00e5cc;
+  /* ... */
+}

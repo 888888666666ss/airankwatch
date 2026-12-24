@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">AirRankWatch logo icon</title>
+  <desc id="desc">A minimal eye and signal mark for AI search visibility monitoring.</desc>
+  <g fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 34C14 22 23 16 32 16s18 6 24 18c-6 12-15 18-24 18S14 46 8 34Z"/>
+    <path d="M43 11c5 2 9 6 11 11"/>
+    <path d="M46 22c2 1 4 3 5 5"/>
+  </g>
+  <circle cx="32" cy="34" r="7" fill="#0F766E"/>
+</svg>

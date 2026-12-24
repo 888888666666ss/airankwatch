@@ -1,0 +1,3 @@
+# Historical design and scaffold only
+
+The files under `archive/airankwatch-20260813/` are the recovered August 13, 2026 design and scaffold, **not** the deployed production source at airankwatch.xyz. The app home only returns Hello World. Do not merge into main or deploy this branch as the live site. No production source, payment integration, or monitoring functionality was recovered in this archive.
